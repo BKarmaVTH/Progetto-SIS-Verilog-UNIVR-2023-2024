@@ -1,0 +1,10 @@
+.model MUX2_2
+.inputs S a1 a0 b1 b0
+.outputs out1 out0
+
+.subckt MUX2_1 S=S i1=a0 i0=b0 out=out0
+.subckt MUX2_1 S=S i1=a1 i0=b1 out=out1
+
+
+.end
+.search MUX2_1.blif

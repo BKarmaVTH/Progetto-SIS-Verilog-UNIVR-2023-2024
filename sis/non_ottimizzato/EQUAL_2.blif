@@ -1,0 +1,13 @@
+.model EQUAL_2
+.inputs a1 a0 b1 b0
+.outputs EQL
+
+
+.subckt EQUAL_1 A=a1 B=b1 o=X1
+.subckt EQUAL_1 A=a0 B=b0 o=X0
+
+.names X1 X0 EQL
+11 1
+
+.end
+.search EQUAL_1.blif

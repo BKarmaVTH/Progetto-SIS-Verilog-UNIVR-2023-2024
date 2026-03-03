@@ -1,0 +1,14 @@
+.model SUM_5
+.inputs A4 A3 A2 A1 A0 B4 B3 B2 B1 B0
+.outputs O4 O3 O2 O1 O0
+
+.subckt CONST_0 uscita=zero
+.subckt SUM_1 A=A0 B=B0 O=O0 COUT=c1 CIN=zero
+.subckt SUM_2 A0=A1 A1=A2 B0=B1 B1=B2 CIN=c1 O1=O2 O0=O1 COUT=c2   
+.subckt SUM_2 A0=A3 A1=A4 B0=B3 B1=B4 CIN=c2 O1=O4 O0=O3 COUT=not_care    
+
+
+.end
+.search CONST_0.blif
+.search SUM_1.blif
+.search SUM_2.blif

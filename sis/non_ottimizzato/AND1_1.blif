@@ -1,0 +1,7 @@
+.model AND1_1
+.inputs A B 
+.outputs R
+
+.names A B R
+11 1
+.end

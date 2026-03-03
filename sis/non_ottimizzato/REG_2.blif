@@ -1,0 +1,8 @@
+.model REG_2
+.inputs a1 a0
+.outputs out1 out0
+.subckt REG_1 a=a1 out=out1
+.subckt REG_1 a=a0 out=out0
+
+.end
+.search REG_1.blif 

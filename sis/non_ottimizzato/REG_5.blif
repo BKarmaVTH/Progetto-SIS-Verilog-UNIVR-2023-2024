@@ -1,0 +1,9 @@
+.model REG_5
+.inputs A4 A3 A2 A1 A0
+.outputs o5 o4 o3 o2 o1
+.subckt REG_2 a1=A4 a0=A3 out1=o5 out0=o4
+.subckt REG_2 a1=A2 a0=A1 out1=o3 out0=o2
+.subckt REG_1 a=A0 out=o1
+.end
+.search REG_1.blif
+.search REG_2.blif

@@ -1,0 +1,9 @@
+.model OR3_1
+.inputs A B C 
+.outputs R
+
+.names A B C R
+1-- 1
+-1- 1
+--1 1
+.end

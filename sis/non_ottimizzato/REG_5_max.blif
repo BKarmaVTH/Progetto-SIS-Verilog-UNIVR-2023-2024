@@ -1,0 +1,18 @@
+.model REG_5_max
+.inputs SIG A4 A3 A2 A1 A0
+.outputs o4 o3 o2 o1 o0
+#.subckt CONST_0 uscita=zero
+#.subckt CONST_1 uscita=one
+
+.latch A4 o4 re SIG 0
+.latch A3 o3 re SIG 0
+.latch A2 o2 re SIG 0
+.latch A1 o1 re SIG 0
+.latch A0 o0 re SIG 0
+
+.end
+.search CONST_0.blif
+.search CONST_1.blif
+
+
+

@@ -1,0 +1,11 @@
+.model FSMD
+.inputs Inizia primo1 primo0 secondo1 secondo0
+.outputs MANCHE1 MANCHE0 PARTITA1 PARTITA0
+
+.subckt elaborazione PRIMO_1=primo1 PRIMO_0=primo0 SECONDO_1=secondo1 SECONDO_0=secondo0 INIZIA=Inizia M_MIN=mmin M_MAX=mmax VAN_1=rw1 VAN_0=rw0 
+.subckt controllo inizia=Inizia W_m1=rw1 W_m0=rw0 min=mmin max=mmax m0=MANCHE1 m1=MANCHE0 p_0=PARTITA1 p_1=PARTITA0	
+
+
+.end
+.search controllo.blif
+.search elaborazione.blif

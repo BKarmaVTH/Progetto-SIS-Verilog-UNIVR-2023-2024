@@ -1,0 +1,10 @@
+.model MUX4_1
+.inputs s1 s0 I4 I3 I2 I1 
+.outputs OUT
+.names s1 s0 I4 I3 I2 I1 OUT
+001--- 1
+01-1-- 1
+10--1- 1
+11---1 1
+.end
+

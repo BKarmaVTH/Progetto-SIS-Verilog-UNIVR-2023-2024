@@ -1,0 +1,8 @@
+.model NOT
+.inputs I
+.outputs OUT
+.names I OUT 
+0 1
+
+.end
+

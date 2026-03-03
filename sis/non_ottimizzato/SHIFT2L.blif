@@ -1,0 +1,16 @@
+.model SHIFT2L
+.inputs a1 a0
+.outputs o3 o2 o1 o0
+
+.names a0 o2
+1 1
+
+.names a1 o3
+1 1
+
+.names o1
+0
+
+.names o0
+0
+.end

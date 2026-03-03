@@ -1,0 +1,8 @@
+.model MUX4_2
+.inputs X1 X0 a1 a0 b1 b0 c1 c0 d1 d0
+.outputs usc1 usc0
+.subckt MUX4_1 s1=X1 s0=X0 I4=a0 I3=b0 I2=c0 I1=d0 OUT=usc0
+.subckt MUX4_1 s1=X1 s0=X0 I4=a1 I3=b1 I2=c1 I1=d1 OUT=usc1
+
+.end
+.search MUX4_1.blif 

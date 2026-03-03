@@ -1,0 +1,210 @@
+.model controllo
+.inputs W_m1 W_m0 min max inizia
+.outputs m0 m1 p_0 p_1
+.latch    [27] LatchOut_v5   0
+.latch    [28] LatchOut_v6   1
+.latch    [29] LatchOut_v7   0
+.start_kiss
+.i 5
+.o 4
+.p 52
+.s 8
+.r not_active
+11-00 START START 1100
+00-00 START START 0000
+01110 START not_active 0101
+10110 START not_active 1010
+11110 START not_active 1111
+01-00 START V_G1 0100
+10-00 START V_G2 1000
+----1 START START 0000
+----1 not_active START 0000
+----0 not_active not_active 0000
+11-00 V_G1 V_G1 1100
+00-00 V_G1 V_G1 0000
+011-0 V_G1 not_active 0101
+11110 V_G1 not_active 1101
+10110 V_G1 not_active 1011
+01000 V_G1 V2_G1 1000
+10-00 V_G1 START 1000
+----1 V_G1 START 0000
+11-00 V_G2 V_G2 1100
+00-00 V_G2 V_G2 0000
+01110 V_G2 not_active 0111
+101-0 V_G2 not_active 1010
+11110 V_G2 not_active 1110
+10000 V_G2 V2_G2 1000
+01-00 V_G2 START 0100
+----1 V_G2 START 0000
+11-00 V2_G1 V2_G1 1100
+00-00 V2_G1 V2_G1 0000
+011-0 V2_G1 not_active 0101
+10110 V2_G1 not_active 1001
+11110 V2_G1 not_active 1101
+01000 V2_G1 V3_G1 0100
+10-00 V2_G1 V_G1 1000
+----1 V2_G1 START 0000
+11-00 V2_G2 V2_G2 1100
+00-00 V2_G2 V2_G2 0000
+01110 V2_G2 not_active 0110
+101-0 V2_G2 not_active 1010
+11110 V2_G2 not_active 1110
+10000 V2_G2 V3_G2 1000
+01-00 V2_G2 V_G2 0100
+----1 V2_G2 START 0000
+00000 V3_G1 V3_G1 0000
+011-0 V3_G1 not_active 0101
+101-0 V3_G1 not_active 1001
+111-0 V3_G1 not_active 1101
+----1 V3_G1 START 0000
+00000 V3_G2 V3_G2 0000
+011-0 V3_G2 not_active 0110
+101-0 V3_G2 not_active 1010
+111-0 V3_G2 not_active 1110
+----1 V3_G2 START 0000
+.end_kiss
+.latch_order LatchOut_v5 LatchOut_v6 LatchOut_v7
+.code START 011
+.code not_active 010
+.code V_G1 110
+.code V_G2 000
+.code V2_G1 111
+.code V2_G2 001
+.code V3_G1 101
+.code V3_G2 100
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 [27]
+0-0-01-- 1
+00--011- 1
+11-0011- 1
+1--00111 1
+100-0-01 1
+01-00011 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 [28]
+----1--- 1
+------10 1
+0----01- 1
+-11-01-- 1
+---1000- 1
+00--011- 1
+1--1011- 1
+1--100-1 1
+11-0--11 1
+--1-0101 1
+1---0100 1
+101-000- 1
+1--00111 1
+01-00000 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 [29]
+----1--- 1
+00-----1 1
+0-0--1-1 1
+11-0-0-1 1
+11-0--11 1
+010-01-0 1
+100-0-00 1
+10-00110 1
+01-00000 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 m0
+1---0--1 1
+11--0-0- 1
+1--1011- 1
+1---0100 1
+11-0011- 1
+101-000- 1
+010-01-0 1
+100-0-00 1
+10-00110 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 m1
+-1--0--1 1
+-11-01-- 1
+11--0-0- 1
+11-0011- 1
+0--10000 1
+01-00000 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 p_0
+---1000- 1
+1--100-1 1
+-0-101-0 1
+1---0100 1
+-1--0100 1
+101-000- 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 p_1
+1--1011- 1
+-1-10-11 1
+--1-0101 1
+011-011- 1
+0--10000 1
+.exdc 
+.inputs W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7
+.outputs [27] [28] [29] m0 m1 p_0 p_1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 [27]
+00-101-- 1
+--01011- 1
+00-10-0- 1
+1-0-010- 1
+-10-010- 1
+--01000- 1
+00-10--1 1
+--0100-1 1
+001-010- 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 [28]
+00-101-- 1
+--01011- 1
+00-10-0- 1
+1-0-010- 1
+-10-010- 1
+--01000- 1
+00-10--1 1
+--0100-1 1
+001-010- 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 [29]
+00-101-- 1
+--01011- 1
+00-10-0- 1
+1-0-010- 1
+-10-010- 1
+--01000- 1
+00-10--1 1
+--0100-1 1
+001-010- 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 m0
+00-101-- 1
+--01011- 1
+00-10-0- 1
+1-0-010- 1
+-10-010- 1
+--01000- 1
+00-10--1 1
+--0100-1 1
+001-010- 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 m1
+00-101-- 1
+--01011- 1
+00-10-0- 1
+1-0-010- 1
+-10-010- 1
+--01000- 1
+00-10--1 1
+--0100-1 1
+001-010- 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 p_0
+00-101-- 1
+--01011- 1
+00-10-0- 1
+1-0-010- 1
+-10-010- 1
+--01000- 1
+00-10--1 1
+--0100-1 1
+001-010- 1
+.names W_m1 W_m0 min max inizia LatchOut_v5 LatchOut_v6 LatchOut_v7 p_1
+00-101-- 1
+--01011- 1
+00-10-0- 1
+1-0-010- 1
+-10-010- 1
+--01000- 1
+00-10--1 1
+--0100-1 1
+001-010- 1
+.end

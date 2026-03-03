@@ -1,0 +1,5 @@
+.model REG_1
+.inputs a 
+.outputs out
+.latch a out re NIL 0
+.end

@@ -1,0 +1,9 @@
+.model EQUAL_1
+.inputs A B
+.outputs o
+
+.names A B o
+00 1
+11 1
+
+.end

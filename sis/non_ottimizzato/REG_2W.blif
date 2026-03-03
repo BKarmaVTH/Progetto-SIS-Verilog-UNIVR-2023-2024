@@ -1,0 +1,9 @@
+.model REG_2W
+.inputs a1 a0
+.outputs out1 out0
+
+.latch a1 out1 re NIL 1
+.latch a0 out0 re NIL 0
+
+.end
+.search REG_1.blif 

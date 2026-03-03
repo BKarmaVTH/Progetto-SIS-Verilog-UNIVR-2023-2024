@@ -1,0 +1,9 @@
+.model DEMUX2_2
+.inputs I0 I1 S
+.outputs D0_0 D0_1 D1_0 D1_1
+
+.subckt DEMUX1_2 I=I0 S=S D0=D0_0 D1=D1_0
+.subckt DEMUX1_2 I=I1 S=S D0=D0_1 D1=D1_1
+
+.end
+.search DEMUX1_2.blif

@@ -1,0 +1,13 @@
+.model MUX2_5
+.inputs S a4 a3 a2 a1 a0 b4 b3 b2 b1 b0
+.outputs out4 out3 out2 out1 out0
+
+.subckt MUX2_1 S=S i1=a0 i0=b0 out=out0
+.subckt MUX2_1 S=S i1=a1 i0=b1 out=out1
+.subckt MUX2_1 S=S i1=a2 i0=b2 out=out2
+.subckt MUX2_1 S=S i1=a3 i0=b3 out=out3
+.subckt MUX2_1 S=S i1=a4 i0=b4 out=out4
+
+
+.end
+.search MUX2_1.blif

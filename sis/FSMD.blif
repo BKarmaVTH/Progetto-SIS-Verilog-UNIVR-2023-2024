@@ -1,0 +1,208 @@
+.model FSMD
+.inputs Inizia primo1 primo0 secondo1 secondo0
+.outputs MANCHE1 MANCHE0 PARTITA1 PARTITA0
+.latch    [27] LatchOut_v5   0
+.latch    [28] LatchOut_v6   1
+.latch    [29] LatchOut_v7   0
+.latch    [226] RM_4 re Inizia 0
+.latch    SUMOUT2_3 RM_3 re Inizia 0
+.latch    SUMOUT2_2 RM_2 re Inizia 0
+.latch    CM2_1 RM_1 re Inizia 0
+.latch    CM2_0 RM_0 re Inizia 0
+.latch    MUXOUT_4 OUTR5_4 re NIL 0
+.latch    MUXOUT_3 OUTR5_3 re NIL 0
+.latch    MUXOUT_2 OUTR5_2 re NIL 0
+.latch    MUXOUT_1 OUTR5_1 re NIL 0
+.latch    MUXOUT_0 OUTR5_0 re NIL 0
+.latch    save3_1 mossaw_1 re NIL 0
+.latch    save3_0 mossaw_0 re NIL 0
+.latch    lastw2_1 lwin_1 re NIL 0
+.latch    lastw2_0 lwin_0 re NIL 0
+.names LatchOut_v7 [27] win4_1 win4_0 [453] MANCHE1
+1-1-- 1
+--1-1 1
+01-1- 1
+.names LatchOut_v6 [27] [29] win4_0 [460] [467] MANCHE0
+----1- 1
+---1-1 1
+00-1-- 1
+-101-- 1
+.names PARTITA0 mmin mmax LatchOut_v5 LatchOut_v7 win4_1 win4_0 [444] [451] \
+[457] [465] PARTITA1
+--1------1- 1
+1---0-0---- 1
+----0--01-- 1
+-1-------11 1
+--1011----- 1
+.names mmax LatchOut_v6 LatchOut_v7 [27] [29] win4_1 [450] [457] [460] [467] \
+PARTITA0
+---00-1--- 1
+11------1- 1
+--10-----1 1
+1-0--0-1-- 1
+.names Inizia OUTR5_4 OUTR5_3 OUTR5_2 mmin
+01-- 1
+0-1- 1
+0--1 1
+.names Inizia VALID OUTR5_3 OUTR5_2 OUTR5_1 OUTR5_0 RM_3 RM_2 RM_1 RM_0 [438] \
+mmax
+00111111111 1
+00011101111 1
+00101110111 1
+00001100111 1
+00110111011 1
+00010101011 1
+00100110011 1
+00000100011 1
+00111011101 1
+00011001101 1
+00101010101 1
+00001000101 1
+00110011001 1
+00010001001 1
+00100010001 1
+00000000001 1
+.names Inizia mmin mmax LatchOut_v5 LatchOut_v6 LatchOut_v7 [29] win4_1 [450] \
+[451] [453] [460] [465] [467] [27]
+--------10---1 1
+00-1---0------ 1
+--0--1-11----- 1
+--0----0--01-- 1
+-0--0-0-----1- 1
+--0----11---0- 1
+.names Inizia MANCHE1 mmin mmax LatchOut_v5 LatchOut_v6 LatchOut_v7 win4_1 \
+win4_0 [450] [451] [453] [457] [460] [465] [467] [28]
+1--------------- 1
+---10----------- 1
+--------01------ 1
+-0---------0---- 1
+------1--------1 1
+------01----0--- 1
+-0--------1--0-- 1
+--1---------1-1- 1
+-1---1--------0- 1
+.names Inizia mmin mmax LatchOut_v5 LatchOut_v6 LatchOut_v7 win4_1 win4_0 \
+[444] [450] [451] [457] [460] [465] [29]
+1------------- 1
+-----1----0--- 1
+-0-1--01------ 1
+--0---1-1---1- 1
+-0--00-------1 1
+--0--0---1---1 1
+--0--001---1-- 1
+.names Inizia primo0 G1_0
+01 1
+.names Inizia secondo1 G2_1
+01 1
+.names Inizia secondo1 CM2_1
+11 1
+.names Inizia secondo0 CM2_0
+11 1
+.names G1_0 G2_1 outOR [443] [449] [466] tie
+-0-0-0 1
+--0-10 1
+110--1 1
+1-0-01 1
+.names primo1 secondo0 G1_0 G2_1 [449] [466] outOR
+-01-1- 1
+--001- 1
+0--1-1 1
+.names Inizia primo1 secondo0 G1_0 G2_1 tie mossaw_1 mossaw_0 out_1 [447] \
+VALID
+00-0------ 1
+0-0-0----- 1
+-----01111 1
+-----00101 1
+-----01010 1
+-----00000 1
+.names Inizia primo1 G2_1 tie VALID mossaw_1 [458] [459] save3_1
+1------- 1
+----11-- 1
+-1----1- 1
+--10---1 1
+.names Inizia G1_0 tie VALID mossaw_0 [458] [459] [466] save3_0
+---11--- 1
+-1---1-- 1
+------11 1
+0-10---- 1
+.names G2_1 lwin_1 lwin_0 [449] out_1
+110- 1
+-011 1
+.names tie VALID lwin_1 [459] lastw2_1
+-11- 1
+0--1 1
+.names VALID lwin_0 [458] lastw2_0
+--1 1
+11- 1
+.names primo1 SUMOUT2_2 [226]
+10 1
+.names Inizia primo1 [226] SUMOUT2_2 SUMOUT2_3
+--00 1
+11-1 1
+.names Inizia primo0 SUMOUT2_2
+0- 1
+-0 1
+.names mmin MUXOUT_3 MUXOUT_0 OUTR5_4 OUTR5_3 MUXOUT_4
+-1-1- 1
+1--10 1
+-0001 1
+.names Inizia MUXOUT_2 MUXOUT_0 OUTR5_3 OUTR5_2 MUXOUT_3
+-1-1- 1
+0--10 1
+-0001 1
+.names Inizia MUXOUT_1 OUTR5_2 OUTR5_1 [452] MUXOUT_2
+-11-- 1
+0-10- 1
+--010 1
+.names Inizia OUTR5_1 [452] MUXOUT_1
+-00 1
+011 1
+.names Inizia VALID OUTR5_0 MUXOUT_0
+1-- 1
+-11 1
+-00 1
+.names [443] [459] win4_1
+11 1
+.names tie [443] [458] win4_0
+--1 1
+11- 1
+.names OUTR5_4 RM_4 [438]
+11 1
+00 1
+.names G1_0 [449] [443]
+1- 1
+-1 1
+.names LatchOut_v5 LatchOut_v6 [444]
+0- 1
+-1 1
+.names secondo0 G1_0 lwin_1 lwin_0 [447]
+-101 1
+1-10 1
+.names Inizia primo1 [449]
+01 1
+.names LatchOut_v5 LatchOut_v6 [450]
+11 1
+.names win4_1 win4_0 [451]
+1- 1
+-1 1
+.names MUXOUT_0 OUTR5_0 [452]
+1- 1
+-0 1
+.names LatchOut_v5 LatchOut_v6 [453]
+1- 1
+-0 1
+.names LatchOut_v5 LatchOut_v6 [457]
+00 1
+.names outOR VALID [458]
+10 1
+.names outOR VALID [459]
+00 1
+.names LatchOut_v7 win4_0 [460]
+11 1
+.names win4_1 win4_0 [465]
+10 1
+.names Inizia secondo0 [466]
+01 1
+.names mmin LatchOut_v5 [467]
+11 1
+.end

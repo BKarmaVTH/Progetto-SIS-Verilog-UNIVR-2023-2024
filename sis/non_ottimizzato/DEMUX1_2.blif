@@ -1,0 +1,11 @@
+.model DEMUX1_2
+.inputs I S
+.outputs D0 D1
+
+.names S I D0
+01 1
+
+.names S I D1
+11 1
+
+.end

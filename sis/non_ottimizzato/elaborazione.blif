@@ -1,0 +1,119 @@
+.model elaborazione
+.inputs PRIMO_1 PRIMO_0 SECONDO_1 SECONDO_0 INIZIA
+.outputs M_MIN M_MAX VAN_1 VAN_0
+.subckt CONST_0 uscita=zero
+.subckt CONST_1 uscita=one
+
+
+#DEMUX CON INIZIA PER G1
+.subckt DEMUX2_2 S=INIZIA I1=PRIMO_1 I0=PRIMO_0  D0_1=G1_1 D0_0=G1_0 D1_1=CM1_1 D1_0=CM1_0 #SOMMATORE CALCOLO MACHE
+
+#DEMUX CON INIZIA PER G2
+.subckt DEMUX2_2 S=INIZIA I0=SECONDO_0 I1=SECONDO_1 D0_1=G2_1 D0_0=G2_0  D1_1=CM2_1 D1_0=CM2_0 #SOMMATORE CALCOLO MACHE
+
+
+#COMPARAZIONE MOSSA G1
+.subckt EQUAL_2 a1=G1_1 a0=G1_0 b1=zero b0=one  EQL=g1_R #Eq g1 sasso
+.subckt EQUAL_2 a1=G1_1 a0=G1_0 b1=one b0=zero EQL=g1_P #Eq g1 carta
+.subckt EQUAL_2 a1=G1_1 a0=G1_0 b1=one b0=one EQL=g1_S #Eq g1 forbice
+.subckt EQUAL_2 a1=G1_1 a0=G1_0 b1=zero b0=zero EQL=G1_00 #Eq g1 00
+#EQUAL TRA G1 E G2
+.subckt EQUAL_2 a1=G1_1 a0=G1_0 b1=G2_1 b0=G2_0 EQL=tie # da sistemare con i demux iniziali
+
+#COMPARAZIONE MOSSA G2
+.subckt EQUAL_2 a1=G2_1 a0=G2_0 b1=zero b0=one EQL=g2_R #Eq g2 sasso
+.subckt EQUAL_2 a1=G2_1 a0=G2_0 b1=one b0=zero EQL=g2_P #Eq g2 carta
+.subckt EQUAL_2 a1=G2_1 a0=G2_0 b1=one b0=one EQL=g2_S #Eq g2 forbice
+.subckt EQUAL_2 a1=G2_1 a0=G2_0 b1=zero b0=zero EQL=G2_00 #Eq g1 00
+
+#CALCOLO VINCENTE G1
+.subckt AND1_1 A=g1_R B=g2_S R=OR0
+.subckt AND1_1 A=g1_P B=g2_R R=OR1
+.subckt AND1_1 A=g1_S B=g2_P R=OR2
+
+.subckt OR3_1 A=OR0 B=OR1 C=OR2 R=outOR #MUX SALVATAGGIO MOSSA VINCENTE E 
+
+
+#SALVATAGGIO MOSSA VINCENTE
+.subckt MUX2_2 S=outOR a1=G1_1 a0=G1_0 b1=G2_1 b0=G2_0 out1=save0_1 out0=save0_0 
+.subckt MUX2_2 S=tie a1=zero a0=one b1=save0_1 b0=save0_0 out1=save1_1 out0=save1_0
+.subckt MUX2_2 S=VALID a1=mossaw_1 a0=mossaw_0 b1=save1_1 b0=save1_0 out1=save2_1 out0=save2_0 
+.subckt MUX2_2 S=INIZIA a1=one a0=zero  b1=save2_1 b0=save2_0 out1=save3_1 out0=save3_0 
+.subckt REG_2 a1=save3_1 a0=save3_0 out1=mossaw_1 out0=mossaw_0 
+
+
+#VALIDITA MOSSA
+
+.subckt MUX4_2 X1=lwin_1 X0=lwin_0 a1=zero a0=zero b1=G1_1 b0=G1_0 c1=G2_1 c0=G2_0 d1=zero d0=zero usc1=out_1 usc0=out_0 #XO EX1 sono il registro last w
+.subckt EQUAL_2 a1=out_1 a0=out_0 b1=mossaw_1 b0=mossaw_0 EQL=VALOUT
+.subckt MUX2_1 S=tie i0=VALOUT i1=zero out=VALc2
+.subckt MUX2_1 S=G1_00 i0=VALc2 i1=one out=VALc3
+.subckt MUX2_1 S=G2_00 i0=VALc3 i1=one out=VALc4
+.subckt MUX2_1 S=INIZIA i0=VALc4 i1=zero out=VALID
+.subckt REG_1 a=VALID out=bruh
+
+#ULTIMO VINCITORE
+
+.subckt MUX2_2 S=outOR a1=zero a0=one b1=one b0=zero out1=lastw0_1 out0=lastw0_0 
+.subckt MUX2_2 S=tie a1=zero a0=zero b1=lastw0_1 b0=lastw0_0 out1=lastw1_1 out0=lastw1_0
+.subckt MUX2_2 S=VALID a1=lwin_1 a0=lwin_0 b1=lastw1_1 b0=lastw1_0 out1=lastw2_1 out0=lastw2_0 
+.subckt MUX2_2 S=INIZIA a1=zero a0=zero  b1=lastw2_1 b0=lastw2_0 out1=lastw3_1 out0=lastw3_0 
+.subckt REG_2 a1=lastw3_1 a0=lastw3_0 out1=lwin_1 out0=lwin_0 
+
+
+#CALCOLO MANCHE TOTALE
+
+.subckt SHIFT2L a1=CM1_1 a0=CM1_0 o3=OS_3 o2=OS_2 o1=OS_1 o0=OS_0 # forse correggere errore(scambio g2 con g1)
+.subckt SUM_5 A4=zero A3=OS_3 A2=OS_2 A1=OS_1 A0=OS_0 B4=zero B3=zero B2=zero B1=CM2_1 B0=CM2_0 O4=SUMOUT_4 O3=SUMOUT_3 O2=SUMOUT_2 O1=SUMOUT_1 O0=SUMOUT_0
+.subckt SUM_5 A4=SUMOUT_4 A3=SUMOUT_3 A2=SUMOUT_2 A1=SUMOUT_1 A0=SUMOUT_0 B4=zero B3=zero B2=one B1=zero B0=zero O4=SUMOUT2_4 O3=SUMOUT2_3 O2=SUMOUT2_2 O1=SUMOUT2_1 O0=SUMOUT2_0
+.subckt REG_5_max SIG=INIZIA A4=SUMOUT2_4 A3=SUMOUT2_3 A2=SUMOUT2_2 A1=SUMOUT2_1 A0=SUMOUT2_0 o4=RM_4 o3=RM_3 o2=RM_2 o1=RM_1 o0=RM_0
+
+
+
+#contatore MANCHE
+.subckt MUX2_5 S=VALID a4=zero a3=zero a2=zero a1=zero a0=zero b4=zero b3=zero b2=zero b1=zero b0=one out4=MVOUT_4 out3=MVOUT_3 out2=MVOUT_2 out1=MVOUT_1 out0=MVOUT_0 #scambia input
+.subckt SUM_5 A4=OUTR5_4 A3=OUTR5_3 A2=OUTR5_2 A1=OUTR5_1 A0=OUTR5_0 B4=MVOUT_4 B3=MVOUT_3 B2=MVOUT_2 B1=MVOUT_1 B0=MVOUT_0 O4=SUMOUT5_4 O3=SUMOUT5_3 O2=SUMOUT5_2 O1=SUMOUT5_1 O0=SUMOUT5_0
+.subckt MUX2_5 S=INIZIA a4=zero a3=zero a2=zero a1=zero a0=one b4=SUMOUT5_4 b3=SUMOUT5_3 b2=SUMOUT5_2 b1=SUMOUT5_1 b0=SUMOUT5_0 out4=MUXOUT_4 out3=MUXOUT_3 out2=MUXOUT_2 out1=MUXOUT_1 out0=MUXOUT_0 #scambia input
+.subckt REG_5_count A4=MUXOUT_4 A3=MUXOUT_3 A2=MUXOUT_2 A1=MUXOUT_1 A0=MUXOUT_0  o4=OUTR5_4 o3=OUTR5_3 o2=OUTR5_2 o1=OUTR5_1 o0=OUTR5_0
+
+.subckt MUX2_2 S=outOR a1=zero a0=one b1=one b0=zero out1=win0_1 out0=win0_0
+.subckt MUX2_2 S=VALID a1=zero a0=zero b1=win0_1 b0=win0_0 out1=win1_1 out0=win1_0 #vedere valid
+.subckt MUX2_2 S=tie a1=one a0=one b1=win1_1 b0=win1_0 out1=win3_1 out0=win3_0
+.subckt MUX2_2 S=G1_00 a1=zero a0=zero b1=win3_1 b0=win3_0 out1=win4_1 out0=win4_0
+.subckt MUX2_2 S=G2_00 a1=zero a0=zero b1=win4_1 b0=win4_0 out1=win5_1 out0=win5_0
+.subckt MUX2_2 S=INIZIA a1=zero a0=zero b1=win5_1 b0=win5_0 out1=VAN_1 out0=VAN_0
+
+
+#CONFRONTO MACHE MIN E MAX
+.subckt GT_5 A4=OUTR5_4 A3=OUTR5_3 A2=OUTR5_2 A1=OUTR5_1 A0=OUTR5_0 B4=zero B3=zero B2=zero B1=one B0=one AgtB=GTOUT #da mettere il registro
+.subckt EQUAL_5 a4=OUTR5_4 a3=OUTR5_3 a2=OUTR5_2 a1=OUTR5_1 a0=OUTR5_0 b4=RM_4 b3=RM_3 b2=RM_2 b1=RM_1 b0=RM_0 EQL5=EQOUT
+.subckt MUX2_1 S=VALID i0=EQOUT i1=zero out=MMAXc
+.subckt MUX2_1 S=INIZIA i0=MMAXc i1=zero out=M_MAX
+.subckt MUX2_1 S=INIZIA i0=GTOUT i1=zero out=M_MIN
+
+
+#CONFRONTO VITTORIA OUTPUT
+
+
+
+.end
+.search AND1_1.blif
+.search CONST_0.blif
+.search CONST_1.blif
+.search DEMUX2_2.blif
+.search EQUAL_2.blif
+.search EQUAL_5.blif
+.search GT_5.blif
+.search MUX2_1.blif
+.search MUX2_2.blif
+.search MUX4_2.blif
+.search MUX2_5.blif
+.search REG_2.blif
+.search REG_5_count.blif
+.search REG_5_max.blif
+.search SUM_5.blif
+.search EQUAL_5.blif
+.search SHIFT2L.blif
+.search OR3_1.blif
+.search NOT.blif
+

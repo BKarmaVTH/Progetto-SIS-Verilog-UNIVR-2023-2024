@@ -1,0 +1,86 @@
+.model fsm
+.inputs W_m1 W_m0 min max inizia
+.outputs m0 m1 p_0 p_1
+.start_kiss
+# numero inputs
+.i 5
+# numero outputs
+.o 4
+# numero transizioni (archi)
+.p 30
+# numero stati (nodi)
+.s 8
+# nome dello stato di START
+.r not_active
+
+
+11-00 START START 1100
+00-00 START START 0000
+01110 START not_active 0101
+10110 START not_active 1010
+11110 START not_active 1111
+01-00 START V_G1 0100
+10-00 START V_G2 1000
+----1 START START 0000
+
+11-00 V_G1 V_G1 1100
+00-00 V_G1 V_G1 0000
+011-0 V_G1 not_active 0101
+11110 V_G1 not_active 1101
+10110 V_G1 not_active 1011
+01000 V_G1 V2_G1 1000
+10-00 V_G1 START 1000
+----1 V_G1 START 0000
+
+11-00 V2_G1 V2_G1 1100
+00-00 V2_G1 V2_G1 0000
+011-0 V2_G1 not_active 0101
+10110 V2_G1 not_active 1001
+11110 V2_G1 not_active 1101
+01000 V2_G1 V3_G1 0100
+10-00 V2_G1 V_G1 1000
+----1 V2_G1 START 0000
+
+00000 V3_G1 V3_G1 0000
+011-0 V3_G1 not_active 0101
+101-0 V3_G1 not_active 1001
+111-0 V3_G1 not_active 1101
+----1 V3_G1 START 0000
+
+11-00 V_G2 V_G2 1100
+00-00 V_G2 V_G2 0000
+01110 V_G2 not_active 0111
+101-0 V_G2 not_active 1010
+11110 V_G2 not_active 1110
+10000 V_G2 V2_G2 1000
+01-00 V_G2 START 0100
+----1 V_G2 START 0000
+
+11-00 V2_G2 V2_G2 1100
+00-00 V2_G2 V2_G2 0000
+01110 V2_G2 not_active 0110
+101-0 V2_G2 not_active 1010
+11110 V2_G2 not_active 1110
+10000 V2_G2 V3_G2 1000
+01-00 V2_G2 V_G2 0100
+----1 V2_G2 START 0000
+
+00000 V3_G2 V3_G2 0000
+011-0 V3_G2 not_active 0110
+101-0 V3_G2 not_active 1010
+111-0 V3_G2 not_active 1110
+----1 V3_G2 START 0000
+
+----1 not_active START 0000 
+----0 not_active not_active 0000
+.end_kiss
+# codificare gli stati
+.code START 000
+.code V_G1 001
+.code V2_G1 01
+.code V3_G1 011
+.code V_G2 10
+.code V2_G2 101
+.code V3_G2 110
+.code V3_G2 110
+.end
